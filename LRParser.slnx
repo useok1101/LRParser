@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="LRParser.vcxproj" Id="d090eb4b-76ca-4195-9588-1fa7762b3bf6" />
+</Solution>
