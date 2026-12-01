@@ -5,6 +5,10 @@
 #include <string>
 #include <vector>
 
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>   // SetConsoleOutputCP (콘솔을 UTF-8로)
+
 using namespace std;
 
 /*
@@ -210,11 +214,12 @@ void runParser(const string& str)
 	out.clear();
 
 	out << "입력 문자열 : " << str << "\n\n";
-	out << left
-		<< setw(6)  << "단계"
-		<< setw(20) << "스택"
-		<< setw(14) << "입력 심볼"
-		<< setw(16) << "구문 분석 내용"
+	// UTF-8 에서 한글은 3바이트라 setw 로는 칸이 맞지 않으므로 직접 공백을 넣는다.
+	// (화면에서 한글은 2칸을 차지: 단계=4칸+2, 스택=4칸+16, 입력 심볼=9칸+5, 구문 분석 내용=14칸+2)
+	out << "단계  "
+		<< "스택                "
+		<< "입력 심볼     "
+		<< "구문 분석 내용  "
 		<< "출력" << '\n';
 	out << string(64, '-') << '\n';
 
@@ -239,7 +244,12 @@ void runParser(const string& str)
 
 int main()
 {
-	ofstream file("LR_result.txt");   // 실행 결과 텍스트 파일
+	// 소스를 /utf-8 옵션으로 컴파일하므로 문자열이 UTF-8 이다.
+	// 콘솔도 UTF-8 로 맞춰야 화면의 한글이 깨지지 않는다.
+	SetConsoleOutputCP(CP_UTF8);
+	SetConsoleCP(CP_UTF8);
+
+	ofstream file("LR_result.txt");   // 실행 결과 텍스트 파일 (UTF-8)
 	string line;
 
 	while (true) {
